@@ -1,73 +1,203 @@
-# React + TypeScript + Vite
+# 🔴 Pokédex Lite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive and scalable Pokémon exploration web app built using **React, TypeScript, and Tailwind CSS v4**.
 
-Currently, two official plugins are available:
+This project was developed with a strong focus on **clean UI design, modular architecture, and readable code**, aligning with the core expectations of a production-ready frontend system.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🎯 Objective
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The goal of this project is to implement a **feature-complete and user-friendly Pokédex interface** that demonstrates:
 
-## Expanding the ESLint configuration
+* Efficient data fetching
+* Clear component structure
+* Scalable state management
+* Responsive UI across devices
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🚀 Features Implemented
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 1. ⚡ Data Fetching
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* Integrated with PokéAPI for dynamic Pokémon data
+* Implemented loading and error states for better UX
+
+---
+
+### 2. 📋 Listing & UI
+
+* Pokémon displayed in a responsive grid layout
+* Each card includes:
+
+  * Pokémon name
+  * Image
+  * Favorite toggle
+
+---
+
+### 3. 🔍 Search Functionality
+
+* Real-time search by Pokémon name
+* Filters results dynamically as user types
+
+---
+
+### 4. 🎛️ Filter by Type
+
+* Users can filter Pokémon by type (Fire, Water, Grass, etc.)
+* Implemented using type-based API endpoints and mapping logic
+
+---
+
+### 5. 📄 Pagination
+
+* Offset-based pagination for efficient data handling
+* Prevents unnecessary data loading
+
+---
+
+### 6. ❤️ Favorites (Persistent)
+
+* Users can mark/unmark Pokémon as favorites
+* Favorites stored in **localStorage**
+* Data persists across refresh
+
+---
+
+### 7. 📊 Detail View
+
+* Modal-based detailed view including:
+
+  * Base stats (HP, Attack, Defense, etc.)
+  * Abilities
+  * Type information
+
+---
+
+### 8. 📱 Responsive Design
+
+* Fully responsive across:
+
+  * Mobile
+  * Tablet
+  * Desktop
+
+---
+
+## 🛠️ Tech Stack
+
+* **React 18+** (Functional Components, Hooks)
+* **TypeScript** (Type safety and maintainability)
+* **Tailwind CSS v4** (Utility-first styling)
+* **Vite** (Fast development and build performance)
+
+---
+
+## 🏗️ Code Structure & Design Approach
+
+The project follows a **modular and maintainable structure**:
+
+```bash id="y4wq3k"
+src/
+├── components/   # Reusable UI components (Card, Modal, Filters)
+├── hooks/        # Custom hooks (data fetching, logic)
+├── services/     # API interaction layer
+├── types/        # TypeScript interfaces
+└── App.tsx       # Main application entry
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Key Design Decisions
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+* **Separation of Concerns**
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+  * UI and logic are clearly separated
+* **Custom Hooks**
+
+  * Encapsulate reusable logic (API, state handling)
+* **Minimal State Complexity**
+
+  * Used local state and localStorage instead of heavy libraries
+* **Readable Code**
+
+  * Prioritized clarity and maintainability
+
+---
+
+## ⚡ Challenges & Approach
+
+### 🔸 Filtering by Type
+
+* PokéAPI does not directly support paginated filtering
+* Solved by fetching type-specific data and mapping results
+
+---
+
+### 🔸 Handling Large Dataset
+
+* Avoided fetching all Pokémon at once
+* Implemented pagination to optimize performance
+
+---
+
+### 🔸 State Persistence
+
+* Favorites maintained using localStorage with controlled updates
+
+---
+
+## 📦 Installation & Setup
+
+### Clone Repository
+
+```bash id="p8y4nr"
+git clone https://github.com/YOUR_USERNAME/pokedex-lite.git
+cd pokedex-lite
 ```
+
+### Install Dependencies
+
+```bash id="9dfk2n"
+npm install
+```
+
+### Run Development Server
+
+```bash id="m2r9pt"
+npm run dev
+```
+
+---
+
+## 🔮 Optional Enhancements (Future Scope)
+
+* Infinite scrolling
+* Animations for better UX
+* Server-side rendering (Next.js)
+* Backend caching layer
+
+---
+
+## 👨‍💻 About Me
+
+I am a **3rd-year Computer Science and Engineering student** with a focus on building **clean, scalable, and efficient systems**.
+
+### Notable Project
+
+**Advanced Code Plagiarism Detection Framework (ACPDF)**
+
+* Hybrid approach using AST and TF-IDF
+* Detects structural and logical similarities in code
+
+---
+
+## 🎯 Final Note
+
+This project was built with emphasis on:
+
+* **Clean and maintainable code**
+* **Scalable frontend architecture**
+* **Responsive and user-friendly UI**
+
+The goal was not just to complete the assignment, but to implement it in a way that reflects **real-world engineering practices**.
